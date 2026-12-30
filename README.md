@@ -1,33 +1,53 @@
 # OpenBerth
 
-A 100% static, zero-dependency web app to find vacant berths on Indian Railways trains after IRCTC chart preparation for a specific **boarding → destination** segment — including multi-leg **seat-hopping** combinations when no single berth is free for the entire trip.
+[![CI](https://github.com/priyanshuaa/openberth/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshuaa/openberth/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**Live Site:** https://openberth.pages.dev
+A **100% static, zero-dependency** web app to find vacant berths on Indian Railways trains after IRCTC chart preparation for your exact **boarding → destination** segment — including multi-leg **seat-hopping** paths when no single berth is free for the entire trip.
 
-## How It Works (No Backend Required)
+**Live Links:**
+- **Cloudflare Pages:** https://openberth.pages.dev
+- **GitHub Pages:** https://priyanshuaa.github.io/openberth/
 
-- **100% Client-Side Static App (`public/`):** Runs entirely in the visitor's browser with plain HTML, CSS, and vanilla ES modules.
-- **Direct IRCTC Requests (Visitor's Own IP):** Your browser fetches train schedules, chart compositions, and vacant berths directly from `www.irctc.co.in` (using CORS with `bmirak` and `greq` headers), avoiding cloud datacenter IP blocks.
-- **In-Browser Journey Planner (`public/lib/journey-planner.js`):** Uses Breadth-First Search (BFS) in the browser to find minimum-change, same-class seat-hopping combinations across vacant segments.
-- **Try Demo:** Includes synthetic demo data so anyone can test the interface even when no active chart is prepared.
+---
 
-## Features
+## Why OpenBerth?
 
-- Enter a 5-digit train number to load its route and ordered station list.
-- Pick journey date, boarding station, and destination station.
-- Separates **Full Journey Vacant Berths** from **Partial Segment Vacant Berths**.
-- **Journey Paths** section finds direct berths or same-class seat-hopping legs.
-- Queries one class at a time with automatic retry + per-class **Retry** button if IRCTC is slow.
+IRCTC's official chart page has no destination filter and only lists raw vacant segments per class. OpenBerth helps you:
 
-## Run Locally
+- **Filter by your exact segment:** Separates **Full Journey Vacant Berths** from **Partial Segment Vacant Berths**.
+- **Find seat-hopping paths:** Uses Breadth-First Search (BFS) in your browser to find minimum-change, same-class berth combinations from boarding to destination.
+- **Run with zero backend:** Requests go directly from your browser to `www.irctc.co.in` using your own IP, avoiding cloud datacenter IP blocks (`HTTP 520`).
+- **Try Demo anytime:** Includes clearly labeled synthetic demo data so you can test the Journey Paths planner even when charts are not prepared yet.
 
-Requires **Node.js 18+**.
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Visitor Browser (openberth)"] -->|"GET trnscheduleenquiry (CORS)"| B["IRCTC Schedule"]
+    A -->|"POST trainComposition (CORS)"| C["IRCTC Chart & Coaches"]
+    A -->|"POST vacantBerth per class (CORS)"| D["IRCTC Vacant Segments"]
+    B & C & D --> E["In-Browser Segment Filter & BFS Journey Planner"]
+    E --> F["Full Journey + Partial + Seat-Hopping Results"]
+```
+
+---
+
+## Quick Start (Local)
+
+Requires **Node.js 18+**. No `npm install` needed.
 
 ```bash
+git clone https://github.com/priyanshuaa/openberth.git
+cd openberth
 node scripts/dev-server.mjs
 ```
 
 Open `http://127.0.0.1:8788` in your browser.
+
+---
 
 ## Run Tests
 
@@ -35,21 +55,38 @@ Open `http://127.0.0.1:8788` in your browser.
 npm test
 ```
 
-*(On Windows PowerShell, use `npm.cmd test` if `npm` is blocked by script execution policy.)*
+*(On Windows PowerShell, use `npm.cmd test` if `npm` is blocked by execution policy.)*
+
+---
 
 ## Project Structure
 
-- `public/index.html`, `public/styles.css`, `public/app.js` — plain HTML, CSS, and ES module frontend.
-- `public/lib/irctc-utils.js` — pure segment-matching and validation helpers.
-- `public/lib/journey-planner.js` — segment merging and BFS seat-hopping planner.
-- `scripts/dev-server.mjs` — zero-dependency local static server.
-- `scripts/test-unit.mjs`, `scripts/test-journey-planner.mjs` — offline unit test suites.
-- `docs/irctc-api-notes.md` — documented behaviour of the IRCTC endpoints.
-
-## Deploy Anywhere (Static Hosting)
-
-Because OpenBerth has no backend, you can host the `public/` folder on **GitHub Pages**, **Cloudflare Pages**, **Netlify**, or **Vercel**:
-
-```bash
-npx wrangler pages deploy public --project-name openberth
+```text
+openberth/
+├── .github/workflows/
+│   ├── ci.yml                  # Runs unit tests on every push & PR
+│   └── pages.yml               # Deploys public/ to GitHub Pages
+├── docs/
+│   └── irctc-api-notes.md      # Verified IRCTC endpoint & CORS notes
+├── public/
+│   ├── index.html              # Minimal, responsive UI
+│   ├── styles.css              # Plain, clean styles
+│   ├── app.js                  # Browser IRCTC client & UI controller
+│   └── lib/
+│       ├── irctc-utils.js      # Pure segment-matching & validation helpers
+│       └── journey-planner.js  # Pure BFS same-class seat-hopping planner
+├── scripts/
+│   ├── dev-server.mjs          # Zero-dependency local static server
+│   ├── test-unit.mjs           # Unit tests for segment matching & validation
+│   └── test-journey-planner.mjs# Unit tests for BFS journey planner
+├── CONTRIBUTING.md
+├── LICENSE
+├── package.json
+└── wrangler.toml
 ```
+
+---
+
+## Disclaimer
+
+OpenBerth fetches public reservation chart data directly from IRCTC's web endpoints for informational purposes only. Chart data is typically available ~4 hours before train departure. Always verify availability before boarding or booking Current Reservation.
