@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenBerth — Indian Railways Chart Vacancy Finder</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="site-header">
+      <h1>OpenBerth</h1>
+      <p class="subtitle">Check vacant berths after IRCTC chart preparation for your journey segment.</p>
+    </header>
+
+    <section class="search-panel" aria-label="Train search">
+      <form id="search-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="train-no">Train Number (5 digits)</label>
+            <div class="inline-input">
+              <input
+                id="train-no"
+                name="trainNo"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                placeholder="e.g. 12657"
+                autocomplete="off"
+                required
+              >
+              <button type="button" id="load-stations-btn">Load Stations</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="journey-date">Journey Date (at boarding station)</label>
+            <input id="journey-date" name="jDate" type="date" required>
+          </div>
+        </div>
+
+        <p id="train-meta" class="meta-line" hidden></p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="boarding-station">Boarding Station</label>
+            <select id="boarding-station" name="boarding" disabled required>
+              <option value="">Enter train number first</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dest-station">Destination Station</label>
+            <select id="dest-station" name="destination" disabled required>
+              <option value="">Select boarding station first</option>
+            </select>
+          </div>
+        </div>
+<div class="actions">
+  <button type="submit" id="find-btn" disabled>
+    Find Vacant Berths
+  </button>
+
+  <button type="button" id="demo-btn">
+    Try Demo
+  </button>
+</div>      </form>
+    </section>
+
+    <p id="status-banner" class="status" role="status" aria-live="polite" hidden></p>
+
+    <section id="results-section" hidden>
+      <div id="chart-summary" class="summary-box"></div>
+
+      <div id="notices-box" class="notices" hidden></div>
+<section
+  id="journey-section"
+  class="journey-section"
+  hidden
+  aria-labelledby="journey-heading"
+>
+  <div class="journey-section-heading">
+    <div>
+      <h2 id="journey-heading">Journey Paths</h2>
+      <p class="help-text">
+        Find direct berths or combinations of vacant berths
+        covering your complete journey.
+      </p>
+    </div>
+    <span
+      id="journey-change-summary"
+      class="journey-change-summary"
+      aria-live="polite"
+    ></span>
+  </div>
+
+  <p
+    id="journey-status"
+    class="help-text"
+    role="status"
+    aria-live="polite"
+  >Waiting for vacancy results...</p>
+
+  <div id="journey-results" class="journey-results"></div>
+</section>
+
+      <h2>Classes on This Train</h2>
+      <div class="table-wrap">
+        <table id="class-table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>End-to-End (Chart)</th>
+              <th>Full Segment</th>
+              <th>Partial Segment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="class-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="filter-bar">
+        <label for="class-filter">Filter displayed berths by class:</label>
+        <select id="class-filter">
+          <option value="ALL">All classes</option>
+        </select>
+      </div>
+
+      <h2 id="full-heading">Full Journey Vacant Berths (0)</h2>
+      <p class="help-text">These single berths are vacant all the way from your boarding station to your destination.</p>
+      <div class="table-wrap">
+        <table id="full-table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Coach</th>
+              <th>Berth</th>
+              <th>Type</th>
+              <th>Cabin / Coupe</th>
+              <th>Vacant Segment</th>
+            </tr>
+          </thead>
+          <tbody id="full-tbody"></tbody>
+        </table>
+      </div>
+
+      <details id="partial-details" class="partial-section">
+        <summary id="partial-heading">Partial Segment Vacant Berths (0)</summary>
+        <p class="help-text">These berths are vacant for only part of your route (you may need to change seats or book separate legs).</p>
+        <div class="table-wrap">
+          <table id="partial-table">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Coach</th>
+                <th>Berth</th>
+                <th>Type</th>
+                <th>Cabin / Coupe</th>
+                <th>Vacant Segment</th>
+              </tr>
+            </thead>
+            <tbody id="partial-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Chart data is fetched live from IRCTC reservation charts and is only available after chart preparation
+        (typically ~4 hours before train departure). Always verify availability before boarding or booking Current Reservation.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
