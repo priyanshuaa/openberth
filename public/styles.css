@@ -7,8 +7,8 @@
   --text: #0f172a;
   --text-muted: #475569;
   --text-light: #64748b;
-  --primary: #0f172a;
-  --primary-hover: #1e293b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --accent: #2563eb;
   --accent-soft: #eff6ff;
   --accent-ring: rgba(37, 99, 235, 0.14);
@@ -83,6 +83,7 @@ body {
 .search-panel {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
   border-radius: 12px;
   padding: 22px 24px;
   margin-bottom: 18px;
@@ -298,6 +299,14 @@ h2 {
   border-radius: 10px;
   margin-bottom: 20px;
   box-shadow: var(--shadow-sm);
+}
+
+#full-table {
+  border-top: 3px solid #10b981;
+}
+
+.partial-section .table-wrap {
+  border-top: 3px solid #f59e0b;
 }
 
 table {

@@ -4,7 +4,12 @@
 
 **Find vacant berths on Indian Railways after chart preparation — including seat-hopping paths.**
 
-[Live App](https://openberth.pages.dev) · [GitHub Pages](https://priyanshuaa.github.io/openberth/) · [API Notes](./docs/irctc-api-notes.md) · [MIT License](./LICENSE)
+[![Live App](https://img.shields.io/badge/Live_App-openberth.pages.dev-2563eb?style=flat-square)](https://openberth.pages.dev)
+[![CI](https://img.shields.io/github/actions/workflow/status/priyanshuaa/openberth/ci.yml?style=flat-square&label=Tests)](https://github.com/priyanshuaa/openberth/actions/workflows/ci.yml)
+[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-059669?style=flat-square)](./package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-d97706?style=flat-square)](./LICENSE)
+
+[Open Live App](https://openberth.pages.dev) · [GitHub Pages](https://priyanshuaa.github.io/openberth/) · [API Notes](./docs/irctc-api-notes.md)
 
 </div>
 
@@ -27,9 +32,12 @@ Train 12951 (MMCT → NDLS)
 | **Zero backend** | Runs 100% static in your browser using your own IP via IRCTC CORS |
 | **Try Demo** | Built-in synthetic dataset to test the planner anytime |
 
+> [!NOTE]
+> **Why there's no backend:** Cloud datacenter IPs (like Cloudflare Workers) get dropped by IRCTC's firewall (`HTTP 520`), whereas IRCTC's chart endpoints allow cross-origin browser requests (`CORS`). Fetching directly from the visitor's browser uses their own IP and keeps the entire app static.
+
 ## Run locally
 
-Requires **Node.js 18+**. No dependencies to install.
+Requires **Node.js 18+**. No `npm install` needed.
 
 ```bash
 git clone https://github.com/priyanshuaa/openberth.git
@@ -37,11 +45,7 @@ cd openberth
 node scripts/dev-server.mjs
 ```
 
-Open `http://127.0.0.1:8788` in your browser, or run the unit tests with `npm test`.
-
-## How it stays static
-
-Cloud datacenter IPs (like Cloudflare Workers) get dropped by IRCTC's firewall (`HTTP 520`), whereas IRCTC's chart endpoints allow cross-origin browser requests (`CORS`). OpenBerth fetches schedules and charts directly from the visitor's browser and runs the BFS planner locally in `public/lib/journey-planner.js`.
+Open `http://127.0.0.1:8788` in your browser, or run `npm test`.
 
 ## Contributing
 
